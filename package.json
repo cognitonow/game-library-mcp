@@ -1,0 +1,39 @@
+{
+  "name": "game-library-mcp",
+  "version": "1.0.0",
+  "description": "Local Windows MCP server for querying Steam & Epic Games libraries and running silent installs/updates via SteamCMD and Legendary.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "game-library-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "steam",
+    "steamcmd",
+    "epic-games",
+    "legendary",
+    "windows",
+    "gaming"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
