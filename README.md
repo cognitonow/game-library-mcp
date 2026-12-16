@@ -52,11 +52,14 @@ cd game-library-mcp
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
-The setup script will:
-1. Verify Node.js 20+, run `npm install`, and build `dist/index.js`.
-2. Create `.env` from `.env.example`.
-3. Optionally download **SteamCMD** to `C:\steamcmd\steamcmd.exe` and **Legendary** to `C:\legendary\legendary.exe`.
-4. Print the exact JSON block to paste into your AI client's MCP config.
+The setup script (compatible with Windows PowerShell 5.1 and PowerShell 7+) will:
+1. Verify Node.js 20+ (offering `winget install OpenJS.NodeJS.LTS` if missing), run `npm install`, `npm run build`, and `npm test`.
+2. Optionally download **SteamCMD** to `C:\steamcmd\steamcmd.exe` and **Legendary** to `C:\legendary\legendary.exe` if missing.
+3. Auto-detect your Windows drives (free/used/total space), Steam installation & library folders, and Epic Launcher manifests.
+4. Create `.env` from `.env.example` (preserving existing non-empty values) and prompt for `STEAM_USERNAME`, default install directories, and optional `STEAM_API_KEY` / `STEAM_ID` (never asking for or storing your password).
+5. Safely merge the `game-library` entry into `%USERPROFILE%\.gemini\antigravity\mcp_config.json` without overwriting existing servers, and print the JSON block for other MCP clients.
+
+*(Optional flags: `-SkipDownloads`, `-SkipTests`, `-SkipEnvPrompts`, `-SkipMcpConfig`, `-AntigravityConfigPath <path>`.)*
 
 ### 2. Configure `.env`
 
